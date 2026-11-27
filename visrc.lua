@@ -36,11 +36,12 @@ local load_plugin = function(path, fn_success, fn_fail)
   end
 end
 
+-- Load lsp configuration, see: ./plugins/lsp/README.md
+load_plugin('plugins/lsp', function(lspc)
+  lsp.setup()
+end)
+
 -- https://github.com/stalker57241/treeview
 load_plugin('plugins/treeview', function(treeview)
   treeview.setup()
-end)
-
-load_plugin('plugins/vis-lspc', function(lspc) -- https://gitlab.com/muhq/vis-lspc
-  lspc.setup()
 end)

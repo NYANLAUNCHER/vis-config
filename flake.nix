@@ -10,14 +10,12 @@
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
-        buildInputs = with pkgs; [ # runtime dependencies
+        buildInputs = with pkgs; [
           # Utils
           xxd tree-sitter
           # Lua
-          lua lua-language-server luarocks
-          # Nix
-          nixd nixdoc
-          # Shell Scripting
+          lua lua-language-server
+          # Shell scripting
           bash-language-server
           checkbashisms
         ];
@@ -27,21 +25,17 @@
           src = ./.;
           installPhase = ''
             mkdir -p $out/etc/vis
-            cp -r $src/. $out/etc/vis
+            cp -r $src/. $out/etc/vis/
           '';
         };
-        vis = pkgs.symlinkJoin {
-          name = "nyanlauncher-vis";
-          paths = [ pkgs.vis ];
-
-          nativeBuildInputs = [ pkgs.makeWrapper ];
-
-          # Replace the default visrc.lua with my own
-          postBuild = ''
-            rm $out/share/vis/visrc.lua
-            ln -s ${config}/etc/vis/visrc.lua $out/share/vis/visrc.lua
+        vis = pkgs.vis.overrideAttrs (oldAttrs: {
+          postInstall = (oldAttrs.postInstall or "") + ''
+            cat >> $out/share/vis/visrc.lua <<EOF
+              package.path = package.path .. ";${config}/etc/vis/?.lua;${config}/etc/vis/?/init.lua"
+              dofile("${config}/etc/vis/visrc.lua")
+            EOF
           '';
-        };
+        });
       in {
         packages.default = pkgs.buildEnv {
           name = "nyanlauncher-vis";
@@ -51,10 +45,7 @@
         };
         apps.default = {
           type = "app";
-          program = "${pkgs.writeShellScriptBin "vis" ''
-            export VIS_PATH="${config}/etc/vis"
-            exec ${pkgs.vis}/bin/vis "$@"
-          ''}/bin/vis";
+          program = "${vis}/bin/vis";
         };
       });
 }
