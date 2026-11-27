@@ -49,5 +49,12 @@
           extraOutputsToInstall = [ "man" "doc" ];
           paths = [ vis config ] ++ buildInputs;
         };
+        apps.default = {
+          type = "app";
+          program = "${pkgs.writeShellScriptBin "vis" ''
+            export VIS_PATH="${config}/etc/vis"
+            exec ${pkgs.vis}/bin/vis "$@"
+          ''}/bin/vis";
+        };
       });
 }

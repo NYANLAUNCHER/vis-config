@@ -16,8 +16,9 @@ vis.events.subscribe(vis.events.WIN_OPEN, function(win)
 end)
 
 -- Plugins
+--- Safely load plugins, hopefully
 ---@param path string Module path passed to require
----@param fn_success fun(value: tbl) Passes the first return value of the module if it is a table, otherwise passes empty table
+---@param fn_success fun(value: table) Passes the first return value of the module if it is a table, otherwise passes empty table
 ---@param fn_fail? function Optionally run function on failure
 local load_plugin = function(path, fn_success, fn_fail)
   local success, value = pcall(require, path)
@@ -40,6 +41,6 @@ load_plugin('plugins/treeview', function(treeview)
   treeview.setup()
 end)
 
-load_plugin('plugins/vis-lspc', function(treeview) -- https://gitlab.com/muhq/vis-lspc
+load_plugin('plugins/vis-lspc', function(lspc) -- https://gitlab.com/muhq/vis-lspc
   lspc.setup()
 end)
