@@ -37,8 +37,8 @@ local load_plugin = function(path, fn_success, fn_fail)
 end
 
 -- Load lsp configuration, see: ./plugins/lsp/README.md
-load_plugin('plugins/lsp', function(lspc)
-  lsp.setup()
+load_plugin('plugins/lsp/lspc', function(lspc)
+  lspc.setup()
 end)
 
 -- https://github.com/stalker57241/treeview

@@ -1,6 +1,8 @@
 {
   description = "Vis: A vi-like editor based on Plan 9's structural regular expressions";
 
+  # Enable Git submodules in plugins/ directory
+  inputs.self.submodules = true;
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
