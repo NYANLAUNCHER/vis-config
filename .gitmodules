@@ -1,0 +1,6 @@
+[submodule "plugins/treeview"]
+	path = plugins/treeview
+	url = https://github.com/stalker57241/treeview
+[submodule "plugins/vis-lspc"]
+	path = plugins/vis-lspc
+	url = https://gitlab.com/muhq/vis-lspc
