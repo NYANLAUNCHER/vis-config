@@ -10,10 +10,7 @@
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
-        nativeBuildInputs = with pkgs; [ # build-time dependencies
-        ];
         buildInputs = with pkgs; [ # runtime dependencies
-          vis
           # Utils
           xxd tree-sitter
           # Lua
@@ -33,13 +30,24 @@
             cp -r $src/. $out/etc/vis
           '';
         };
+        vis = pkgs.symlinkJoin {
+          name = "nyanlauncher-vis";
+          paths = [ pkgs.vis ];
+
+          nativeBuildInputs = [ pkgs.makeWrapper ];
+
+          # Replace the default visrc.lua with my own
+          postBuild = ''
+            rm $out/share/vis/visrc.lua
+            ln -s ${config}/etc/vis/visrc.lua $out/share/vis/visrc.lua
+          '';
+        };
       in {
         packages.default = pkgs.buildEnv {
           name = "nyanlauncher-vis";
           pathsToLink = [ "/bin" "/share" "/etc" ];
           extraOutputsToInstall = [ "man" "doc" ];
-          paths = buildInputs ++ [ config ];
+          paths = [ vis config ] ++ buildInputs;
         };
-        devShells.default = pkgs.mkShell { inherit nativeBuildInputs buildInputs; };
       });
 }
