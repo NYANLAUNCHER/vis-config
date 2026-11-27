@@ -3,6 +3,10 @@ require('vis')
 -- Global
 vis.events.subscribe(vis.events.INIT, function()
   vis:command("set theme nord")
+  vis:command("unmap! normal <C-l>")
+  vis:command("unmap! normal <S-j>")
+  vis:command("map! normal <S-k> <PageUp>")
+  vis:command("map! normal <S-j> <PageDown>")
 end)
 
 -- Per-window
@@ -11,7 +15,6 @@ vis.events.subscribe(vis.events.WIN_OPEN, function(win)
   vis:command("set numbers true")
   vis:command("set autoindent true")
   vis:command("set relativenumbers true")
-  vis:command("set layout v")
   vis:command("set shell /usr/bin/env bash")
 end)
 
