@@ -19,32 +19,30 @@ vis.events.subscribe(vis.events.WIN_OPEN, function(win)
 end)
 
 -- Plugins
---- Safely load plugins, hopefully
----@param path string Module path passed to require
----@param fn_success fun(value: table) Passes the first return value of the module if it is a table, otherwise passes empty table
----@param fn_fail? function Optionally run function on failure
+--- Safely load plugins, hopefully.
+--- Fails either when module can't be found or if it doesnt return a table.
+---@param path string Module path passed to require.
+---@param fn_success fun(value: table) Passes the first return value if it is a table.
+---@param fn_fail? function Optionally run function on failure.
 local load_plugin = function(path, fn_success, fn_fail)
   local success, value = pcall(require, path)
-  if type(value) ~= "table" then
-    value={}-- Return an empty table if module table not returned
-  end
   if success then
-    fn_success(value)
-  else
-    if type(fn_fail)=="function" then
-      fn_fail()
+    if type(value) == "table" then
+      fn_success(value)
     else
-      vis:info("WARN: failed to load plugin: "..path)
+      vis:info("WARN: Plugin module '"..path.."' does not return a table.")
+      if type(fn_fail)=="function" then fn_fail() end
     end
+  else
+    vis:info("WARN: Could not find plugin module '"..path.."'.")
+    if type(fn_fail)=="function" then fn_fail() end
   end
 end
 
--- Load lsp configuration, see: ./plugins/lsp/README.md
 load_plugin('plugins/lsp/lspc', function(lspc)
   lspc.setup()
 end)
 
--- https://github.com/stalker57241/treeview
 load_plugin('plugins/treeview', function(treeview)
   treeview.setup()
 end)
