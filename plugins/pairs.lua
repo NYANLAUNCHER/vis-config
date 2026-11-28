@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 -- © 2020 Georgi Kirilov
--- source: https://repo.or.cz/vis-pairs.git
+-- source: https://repo.or.cz/vis-pairs.git @ 65ed82e4f3bae6980f98c7247c3129f70fc8e22f
 
 require("vis")
 local vis = vis

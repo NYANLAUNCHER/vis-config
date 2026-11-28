@@ -3,18 +3,23 @@ require('vis')
 -- Global
 vis.events.subscribe(vis.events.INIT, function()
   vis:command("set theme nord")
-  vis:command("unmap! normal <C-l>")
-  vis:command("unmap! normal <S-j>")
-  vis:command("map! normal <S-k> <PageUp>")
-  vis:command("map! normal <S-j> <PageDown>")
+  -- Keybinds
+  vis:command("map! normal <C-l> vis-nop")
+  vis:command("map! normal J     vis-nop")
+  vis:command("map! normal <C-h> <C-w>h")
+  vis:command("map! normal <C-l> <C-w>l")
+  vis:command("map! normal J <C-e>")
+  vis:command("map! normal K <C-y>")
 end)
 
 -- Per-window
 vis.events.subscribe(vis.events.WIN_OPEN, function(win)
   vis:command("set tabwidth 4") -- configure per filetype in filetype/<filetype>.lua
-  vis:command("set numbers true")
-  vis:command("set autoindent true")
-  vis:command("set relativenumbers true")
+  vis:command("set autoindent on")
+  vis:command("set colorcolumn 120")
+  vis:command("set numbers on")
+  vis:command("set relativenumbers on")
+  vis:command("set numberwidth 3")
   vis:command("set shell /usr/bin/env bash")
 end)
 

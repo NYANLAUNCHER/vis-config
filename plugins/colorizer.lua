@@ -1,4 +1,4 @@
---[[ https://github.com/thimc/vis-colorizer
+--[[ https://github.com/thimc/vis-colorizer @ 47e705e70edfacd4968b8038009caee3ef1eae3d
 MIT License
 
 Copyright (c) 2023 Thim Cederlund

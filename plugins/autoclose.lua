@@ -1,4 +1,4 @@
---[[ https://codeberg.org/luxanna/vis-autoclose
+--[[ https://codeberg.org/luxanna/vis-autoclose @ 238a2effa3702886b54041a7434f7d8b2374dbbd
 Copyright 2026 luxanna
 
 Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
