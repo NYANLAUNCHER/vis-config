@@ -39,10 +39,17 @@ local load_plugin = function(path, fn_success, fn_fail)
   end
 end
 
-load_plugin('plugins/lsp/lspc', function(lspc)
-  lspc.setup()
-end)
-
+-- File Tree
 load_plugin('plugins/treeview', function(treeview)
   treeview.setup()
+end)
+
+-- Plain Text Navigation/Manipulation
+load_plugin('plugins/pairs', function(pairs)
+  vis:info("pairs", paris)
+end)
+
+-- LSP
+load_plugin('plugins/lsp/lspc', function(lspc)
+  lspc.setup()
 end)
