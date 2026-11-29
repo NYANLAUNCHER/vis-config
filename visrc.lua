@@ -1,3 +1,4 @@
+---@diagnostic disable:unused-local
 require('vis')
 --@param alias string The alias to write after :
 --@param command string The existing command
@@ -12,7 +13,7 @@ end
 vis.events.subscribe(vis.events.INIT, function()
   vis:command("set theme nord")
   -- Custom commands
-  --alias_command("W", "w")
+  alias_command("W", "w")
   -- Keybinds
   vis:command("map! normal <C-l> vis-nop")
   vis:command("map! normal J     vis-nop")
