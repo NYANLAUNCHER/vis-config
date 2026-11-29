@@ -1,8 +1,18 @@
 require('vis')
+--@param alias string The alias to write after :
+--@param command string The existing command
+local alias_command=function(alias, command)
+  vis:info("alias "..alias.."="..command)
+  vis:command_register(alias, function(argv, force, win, selection, range)
+  	vis:command(alias)
+  end, "Alias for :"..command)
+end
 
 -- Global
 vis.events.subscribe(vis.events.INIT, function()
   vis:command("set theme nord")
+  -- Custom commands
+  --alias_command("W", "w")
   -- Keybinds
   vis:command("map! normal <C-l> vis-nop")
   vis:command("map! normal J     vis-nop")
@@ -44,14 +54,16 @@ local load_plugin = function(path, fn_success, fn_fail)
   end
 end
 
+-- Extended Pairs Functionality
+load_plugin('plugins/pairs', function(_pairs) end)
+load_plugin('plugins/autoclose', function(_autoclose) end)
+
+-- Colorize Hex colors like #D08770
+load_plugin('plugins/colorizer', function(_colorizer) end)
+
 -- File Tree
 load_plugin('plugins/treeview', function(treeview)
   treeview.setup()
-end)
-
--- Plain Text Navigation/Manipulation
-load_plugin('plugins/pairs', function(pairs)
-  vis:info("pairs", paris)
 end)
 
 -- LSP
